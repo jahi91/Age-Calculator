@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Age Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+</head>
+
+<body>
+    <div class="main flex items-center justify-center h-screen bg-slate-50">
+        <div class="parent w-[400px] h-[500px] rounded-md bg-slate-300 shadow-xl shadow-slate-600">
+            <h1 class="text-3xl font-bold text-center mt-8 underline">Age Calculator</h1>
+            
+            <div class="div mx-8 mt-[50px]">
+                <h1 class="font-bold">Enter Your Name :</h1>
+            <input id="name" class="rounded-sm placeholder:pl-2 my-3 p-2 w-full"  type="text" placeholder="Enter Your Name">
+            <h1 class="font-bold">Enter Your Birth Year :</h1>
+            <input id="yob" class=" rounded-sm p-2 my-3 w-full placeholder:pl-2"  type="number" placeholder="Enter Your Birth Year" ><br>
+            
+            <button class="rounded-sm px-[20px] py-[5px] bg-blue-600 mt-8 w-full text-white" onclick="calculateAge()">Submit</button>
+            <div class="div mt-6">
+                <h1 id="text" class="font-bold"> </h1>
+                <h1 id="text2" class="font-bold"> </h1>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateAge(){
+
+            var name = document.getElementById("name").value;
+            var yob = document.getElementById("yob").value;
+            var currentYear = new Date().getFullYear();
+            var age = currentYear - yob;
+
+            var h1 = document.getElementById("text");
+            var h2 = document.getElementById("text2");
+
+            h1.innerText = "Your  Name : " + name;
+            h2.innerText = "Your Age : " + age;
+
+           
+
+        }
+        
+        
+    </script>
+
+</body>
+
+</html>

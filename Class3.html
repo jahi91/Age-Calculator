@@ -1,0 +1,55 @@
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .container {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 600px;
+        width: 500px;
+        background: rgb(138, 159, 168);
+        border-radius: 20px;
+    }
+    .button {
+    
+        border: 2px solid;
+        background-color: #0014f1;
+        color: white;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 10px;
+        
+    }
+    .button:hover {
+    background-color: #00022b;
+    }
+    
+</style>
+
+</head>
+<body>
+<div class="container">
+    <div class="div1">
+        <h1 id="text" class="text-3xl font-bold">Who Are You ?</h1>
+         <button class="button" onclick="changeText()">Click Here</button>
+    </div>
+</div>
+
+
+
+<script>
+    function changeText() {
+        let container = document.getElementById("text");
+        container.innerHTML = "I'm Jahirul";
+        container.style.color = "red";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="flex">
+        <div class="sidebar bg-slate-500 h-screen w-1/6 text-white">
+            <div class="flex flex-col py-3">
+             <a href="admin.html" class="px-3 py-2 text-xl bg-sky-300 rounded-sm my-2">Add image</a>
+             <a href="manageImage.html" class="px-3 py-2 text-xl bg-sky-300 rounded-sm my-2">Manage Image</a>
+            </div>
+         </div>
+         <div class="parent flex justify-center items-center h-screen w-5/6 ">
+            <div class="container mx-auto bg-blue-300 h-screen">
+                <h1 class="text-3xl font-bold mb-6 text-center">Sample Table</h1>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+                        
+                        <thead>
+                            <tr class="bg-gray-800 text-white">
+                                <th class="py-3 px-6 text-left">#</th>
+                                <th class="py-3 px-6 text-left">Name</th>
+                                <th class="py-3 px-6 text-left">Image</th>
+                                <th class="py-3 px-6 text-center">Actions</th>
+                            </tr>
+                        <tbody>
+                        </tbody>
+                            
+                        </thead>
+                        
+                        
+                    </table>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+
+    </div> 
+
+    <script>
+        function getData() {
+           let storedData = JSON.parse(localStorage.getItem("data")) || []
+           
+           let elements = ""
+           storedData.forEach((item,index) =>{
+              
+            elements += `
+            
+                            <tr class="border-b border-gray-200 hover:bg-gray-100">
+                                <td class="py-3 px-6">${index+1}</td>
+                                <td class="py-3 px-6">${item.title}</td>
+                                <td class="py-3 px-6">${item.url}</td>
+                                <td class="py-3 px-6 text-center">
+                                    <button
+                                        onclick="deleteData(${index})"
+                                        class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-4 rounded ml-2">Delete</button>
+                                </td>
+                            </tr>
+                            
+                        
+            `
+           })
+
+           document.querySelector("tbody").innerHTML = elements;
+           
+    
+        }
+
+        function deleteData(index){
+    let storedData = JSON.parse(localStorage.getItem("data")) || [];
+    storedData.splice(index, 1);
+    localStorage.setItem('data',JSON.stringify(storedData));
+    getData()
+}
+
+          getData()
+    </script>
+    
+   
+</body>
+
+</html>

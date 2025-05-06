@@ -1,0 +1,40 @@
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .container {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+    .button {
+        border: 2px solid;
+        background-color: #1e40af;
+        color: white;
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+<div class="container">
+    <h1 id="text" class="text-3xl font-bold">Welcome To This Page</h1>
+    <button class="button" onclick="changeText()">Click</button>
+</div>
+
+<script>
+    function changeText() {
+        document.getElementById("text").innerHTML = "Hello World";
+        document.getElementById("text").style.color = "red";
+    }
+</script>
+</body>
+</html>

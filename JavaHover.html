@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marry Hover </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div class="h-screen w-full flex justify-center flex-col md:h-screen md:w-full items-center">
+        <h1 class="text-6xl font-bold text-center px-3" id="text">
+            Will you marry me?
+        </h1>
+        <div class="mt-12">
+            <button onclick="showMessage()" class="px-12 py-2 rounded-full bg-blue-600 text-white">
+                Yes
+            </button>
+            <button id="button" onmouseenter="goAway()"
+                class="px-12 py-2 rounded-full transition duration-500 bg-red-600 text-white">
+                No
+            </button>
+        </div>
+    </div>
+</body>
+
+<script>
+    function goAway() {
+        const x = Math.floor(Math.random() * (600 - -700) + -700);
+        const y = Math.floor(Math.random() * (260 - -400) + -400);
+        const button = document.getElementById("button");
+        button.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function showMessage() {
+        document.getElementById("text").innerHTML = "Cholo date fix kori";
+    }
+</script>
+
+</html>
